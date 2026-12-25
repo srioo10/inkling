@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 sys.path.insert(0, str(Path(__file__).parents[1]))
-import rabbithole as r
+import inkling as r
 
 FILL = "the page and some more words that everyone writes in every single note they ever make about anything at all really so this is long enough"
 def step(text, state="seen", also=(), topics=()): return {"text": text, "state": state, "also": list(also), "topics": list(topics)}
@@ -15,7 +15,7 @@ def page(steps, arrows=(), **k): return {"title": "", "steps": steps, "arrows": 
 def vault(tmp_path, monkeypatch):
     monkeypatch.setattr(r, "VAULT", tmp_path / "v"); monkeypatch.setattr(r, "STATE", tmp_path / "state.json"); (tmp_path / "v/ctf/disk").mkdir(parents=True)
     (tmp_path / "v/ctf/disk/WRITEUP.md").write_text(f"# Disk\n{FILL} ext4 journal\n```bash\n# look first\nfile disk.img\n```\nthen `cat -A notes.txt` and `not a command`\n## Other\n{FILL} ext4\n")
-    (tmp_path / "v/ctf/empty.md").write_text("# Empty\n<!-- ext4 journal -->\n"); (tmp_path / "v/rabbithole/old").mkdir(parents=True); (tmp_path / "v/rabbithole/old/old.md").write_text(f"# Old\n{FILL} ext4 journal\n")
+    (tmp_path / "v/ctf/empty.md").write_text("# Empty\n<!-- ext4 journal -->\n"); (tmp_path / "v/inkling/old").mkdir(parents=True); (tmp_path / "v/inkling/old/old.md").write_text(f"# Old\n{FILL} ext4 journal\n")
     return tmp_path / "v"
 
 
@@ -35,7 +35,7 @@ def test_the_model_only_throws_things_out(vault, monkeypatch):
 
 def test_a_ticked_path_comes_first(vault, monkeypatch):
     seen = []; monkeypatch.setattr(r, "ask", lambda p, *a, **k: seen.append(p) or {"keep": []}); r.known([step("ext4 journal")]); assert seen[0].index("/ Disk:") < seen[0].index("/ Other:")
-    (vault / "rabbithole/old/old.md").write_text("### ext4\n- [[ctf/disk/WRITEUP#Other|disk: Other]] - why\n- [x] this worked\n\n### b\n- [[ctf/disk/WRITEUP#Disk|disk]] - why\n- [ ] this worked\n")
+    (vault / "inkling/old/old.md").write_text("### ext4\n- [[ctf/disk/WRITEUP#Other|disk: Other]] - why\n- [x] this worked\n\n### b\n- [[ctf/disk/WRITEUP#Disk|disk]] - why\n- [ ] this worked\n")
     assert dict(r.ticked()) == {"ctf/disk/WRITEUP#Other": 1}; r.known([step("ext4 journal")]); assert seen[1].index("/ Other:") < seen[1].index("/ Disk:")
 
 

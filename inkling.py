@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Turns a rough CTF drawing into an Obsidian note: a clean flowchart, and under every step what you already know about it.
-  rabbithole.py read DRAWING.png|.pdf    one drawing, one note
-  rabbithole.py watch                    every drawing that lands in the inbox folder"""
+  inkling.py read DRAWING.png|.pdf    one drawing, one note
+  inkling.py watch                    every drawing that lands in the inbox folder"""
 import base64, collections, hashlib, json, math, os, re, subprocess, sys, textwrap, time
 from pathlib import Path
 
-VAULT = Path(os.environ.get("RABBITHOLE_VAULT", Path.home() / "Desktop/Projects/root/obs"))      # your Obsidian vault
-OUT = os.environ.get("RABBITHOLE_FOLDER", "rabbithole")                                          # the folder in it where the notes go
-INBOX = Path(os.environ.get("RABBITHOLE_INBOX", Path.home() / "Desktop/ipadss/ctf"))             # only what's put in here is read by itself
-STATE = Path(os.environ.get("RABBITHOLE_STATE", Path.home() / ".local/share/rabbithole/state.json"))
+VAULT = Path(os.environ.get("INKLING_VAULT", Path.home() / "Desktop/Projects/root/obs"))      # your Obsidian vault
+OUT = os.environ.get("INKLING_FOLDER", "inkling")                                          # the folder in it where the notes go
+INBOX = Path(os.environ.get("INKLING_INBOX", Path.home() / "Desktop/ipadss/ctf"))             # only what's put in here is read by itself
+STATE = Path(os.environ.get("INKLING_STATE", Path.home() / ".local/share/inkling/state.json"))
 
 # Pages to read or practise on. The model picks from these by name, so it can't make up a link.
 LEARN = {
@@ -147,7 +147,7 @@ def link(s): f = Path(s["file"]); return f"[[{name(s)}|{f.parent.name if f.name 
 
 
 def note(d, near, pics, source):
-    out = [f"---\nfrom: {source}\ntags: [ctf, rabbithole]\n---\n", chart(d, near), ""]
+    out = [f"---\nfrom: {source}\ntags: [ctf, inkling]\n---\n", chart(d, near), ""]
     if d["notes"]: out += ["**Also on the page**", *(f"- {n}" for n in d["notes"]), ""]
     d["unsure"] = [u for u in d["unsure"] if len(u.split()) < 6]      # words, not worries about arrows
     if d["unsure"]: out += ["> [!question] Couldn't read for certain: " + ", ".join(d["unsure"]), ""]

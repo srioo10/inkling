@@ -1,6 +1,6 @@
-# rabbithole
+# inkling
 
-In a CTF I scribble boxes and arrows on my iPad. rabbithole turns that mess into an Obsidian note with a proper flowchart, and puts what I already know under every step.
+In a CTF I scribble boxes and arrows on my iPad. inkling turns that mess into an Obsidian note with a proper flowchart, and puts what I already know under every step.
 
 **I draw this:**
 
@@ -35,11 +35,11 @@ Green worked, grey is a dead end, yellow I still have to try. **Purple is someth
 ## Use it
 
 ```
-./rabbithole.py read drawing.png
-./rabbithole.py watch
+./inkling.py read drawing.png
+./inkling.py watch
 ```
 
-`watch` reads every drawing or PDF that lands in one folder, so I export a page on the iPad and the note shows up. Set `RABBITHOLE_VAULT` to your Obsidian vault and `RABBITHOLE_INBOX` to that folder.
+`watch` reads every drawing or PDF that lands in one folder, so I export a page on the iPad and the note shows up. Set `INKLING_VAULT` to your Obsidian vault and `INKLING_INBOX` to that folder.
 
 It needs Python 3.10, ImageMagick, `pdftoppm` and Claude Code.
 
