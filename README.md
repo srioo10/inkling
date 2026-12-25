@@ -1,5 +1,7 @@
 # inkling
 
+**This is part of [gambit](https://github.com/srioo10/gambit) now.** Use that one, this repo stays as it was.
+
 In a CTF I scribble boxes and arrows on my iPad. inkling turns that mess into an Obsidian note with a proper flowchart, and puts what I already know under every step.
 
 **I draw this:**
